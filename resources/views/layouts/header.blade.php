@@ -16,8 +16,16 @@
         <a class="nav-link" href="aktivitas">Aktivity</a>
         </li>
         <li class="nav-item">
-        <a class="nav-link" href="kontak">Contact</a>
+        <a class="nav-link" href="kontak">Contact Me</a>
         </li>
+        <li class="nav-item">
+    <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+        @csrf
+        <button type="submit" class="nav-link btn btn-link" style="padding:0;border:none;background:none;">
+            Log out
+        </button>
+    </form>
+</li>
         </ul>
     </div>
 </div>

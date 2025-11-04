@@ -5,13 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Admin</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex: 1;
+        }
+    </style>
 </head>
 <body class="bg-light">
 
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container-fluid">
-            <a class="navbar-brand fw-bold" href="#">Admin Dashboard</a>
+            <a class="navbar-brand fw-bold" href="{{ route('admin.dashboard') }}">Admin Dashboard</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
                     aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -36,7 +47,7 @@
     </nav>
 
     <!-- Content -->
-    <div class="container mt-5">
+    <main class="container my-5">
         <div class="text-center mb-4">
             <h2 class="fw-bold text-primary">Selamat Datang di Dashboard Admin</h2>
             <p class="text-muted">Anda login sebagai admin sistem.</p>
@@ -48,7 +59,9 @@
                     <div class="card-body text-center">
                         <h5 class="card-title">Data Pengguna</h5>
                         <p class="card-text text-muted">Kelola semua pengguna yang terdaftar di sistem.</p>
-                        <a href="#" class="btn btn-primary btn-sm">Kelola</a>
+                        <a href="{{ route('admin.users.index') }}" class="btn btn-primary btn-sm">
+                            <i class="fas fa-users"></i> Kelola
+                        </a>
                     </div>
                 </div>
             </div>
@@ -73,7 +86,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </main>
 
     <!-- Footer -->
     @include('layouts.footer')

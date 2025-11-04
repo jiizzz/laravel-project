@@ -15,10 +15,10 @@ class IsAdminMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (auth()->check() && auth()->user()->is_admin) {
-            return $next($request);
+        if (!auth()->check() || auth()->user()->is_admin != 1) {
+            abort(403, 'Akses ditolak. Hanya admin yang dapat melakukan aksi ini.');
         }
 
-        return redirect('/')->with('error', 'You do not have admin access.');
+        return $next($request);
     }
 }
